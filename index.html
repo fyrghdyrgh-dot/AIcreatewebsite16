@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 编程入门工具台｜提示词·代码助手·学习路线</title>
+  <meta name="description" content="AI 编程入门工具台：代码助手、IDE 插件、API 平台、文档教程与部署调试工具一站聚合。支持分类、搜索、收藏与最近使用；纯静态单页可直接部署。" />
+  <meta property="og:title" content="AI 编程入门工具台" />
+  <meta property="og:description" content="代码助手、IDE 插件、API、教程与部署调试工具入口合集。支持搜索、收藏与最近使用；纯静态单页。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root{
+      --bg:#f8fbff;
+      --bg2:#eef2ff;
+      --card:#ffffff;
+      --text:#0b1020;
+      --muted:rgba(15,23,42,.64);
+      --line:rgba(15,23,42,.10);
+      --shadow: 0 16px 50px rgba(15,23,42,.10);
+      --radius:16px;
+      --a:#2563eb;
+      --b:#7c3aed;
+      --good:#16a34a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height:1.55;
+      background:
+        radial-gradient(900px 460px at 12% 0%, rgba(37,99,235,.16), transparent 60%),
+        radial-gradient(780px 420px at 92% 8%, rgba(124,58,237,.12), transparent 62%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1180px;margin:0 auto;padding:14px}
+    .bar{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(12px);
+      background: rgba(248,251,255,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar-inner{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 18px;max-width:1180px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:10px;min-width:260px}
+    .logo{
+      width:36px;height:36px;border-radius:14px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.46), transparent 60%),
+        linear-gradient(135deg, rgba(37,99,235,1), rgba(124,58,237,.92));
+      box-shadow: 0 18px 34px rgba(37,99,235,.16);
+    }
+    .brand-text{display:flex;flex-direction:column;line-height:1.1}
+    .brand-title{font-weight:980;letter-spacing:.2px}
+    .brand-sub{font-size:12px;color:rgba(15,23,42,.60);margin-top:2px}
+    .nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;flex:1;min-width:0}
+    .nav a{
+      font-size:12.5px;
+      color: rgba(15,23,42,.84);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.76);
+      transition: transform .12s ease, border-color .12s ease;
+      white-space:nowrap;
+    }
+    .nav a:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.26)}
+    .actions{display:flex;align-items:center;gap:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(255,255,255,.78);
+      color: rgba(15,23,42,.92);
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.26)}
+    .btn.primary{background: linear-gradient(135deg, rgba(37,99,235,1), rgba(124,58,237,.96));border-color: rgba(37,99,235,.26);color:#fff}
+    .btn.ghost{background:transparent}
+    .shell{display:grid;grid-template-columns: 1fr 320px;gap:18px;margin-top:12px}
+    .card{background: var(--card);border: 1px solid rgba(15,23,42,.10);border-radius: var(--radius);box-shadow: var(--shadow)}
+    .card.pad{padding:14px}
+    .anchor{scroll-margin-top: 92px}
+    .hero{
+      border-radius: 22px;
+      background:
+        radial-gradient(820px 340px at 14% 22%, rgba(37,99,235,.50), transparent 56%),
+        radial-gradient(760px 320px at 86% 18%, rgba(124,58,237,.30), transparent 60%),
+        linear-gradient(135deg, #0b1222, #132a66);
+      box-shadow: 0 22px 80px rgba(15,23,42,.18);
+      padding: 16px 12px 18px;
+    }
+    .hero-inner{max-width: 980px; margin: 0 auto; text-align:center}
+    .hero-title{font-size:22px; letter-spacing:.2px; margin:0; font-weight:980; color:#fff}
+    .hero-sub{margin:8px 0 0;color: rgba(226,232,240,.90);font-size:12.5px}
+    .search{
+      margin: 12px auto 0;
+      display:flex;align-items:center;gap:10px;
+      width: min(760px, 100%);
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: rgba(2,6,23,.52);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 22px 70px rgba(2,6,23,.28)
+    }
+    .search svg{opacity:.92;color:rgba(255,255,255,.92)}
+    .search input{flex:1;border:0;outline:0;background:transparent;color: rgba(255,255,255,.95);font-size: 14px}
+    .search input::placeholder{color: rgba(226,232,240,.82)}
+    .hero-meta{margin: 10px auto 0;width: min(760px, 100%);display:flex;justify-content:center;gap:10px;flex-wrap:wrap;color: rgba(226,232,240,.82);font-size: 12px}
+    .hero-meta b{color:#fff}
+    .hero-links{margin: 10px auto 0;width: min(860px, 100%);display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    .hero-links a{font-size:12px;padding:7px 10px;border-radius:999px;background: rgba(255,255,255,.10);border: 1px solid rgba(255,255,255,.16);color: rgba(226,232,240,.92);transition: transform .12s ease, border-color .12s ease, background .12s ease;white-space:nowrap}
+    .hero-links a:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.44); background: rgba(255,255,255,.13)}
+    .spot{margin-top: 12px;background: rgba(255,255,255,.96);border: 1px solid rgba(15,23,42,.10);border-radius: 22px;box-shadow: 0 18px 60px rgba(15,23,42,.10);overflow:hidden}
+    .spot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding: 10px 12px;border-bottom: 1px solid rgba(15,23,42,.08);color: rgba(15,23,42,.78);font-size:12.5px}
+    .spot-left{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .spot-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .seg{padding:6px 10px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background: rgba(248,250,252,.95);color: rgba(15,23,42,.78);font-size:12px;cursor:pointer;user-select:none;transition: transform .12s ease, border-color .12s ease, background .12s ease}
+    .seg:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.22)}
+    .seg.active{background: rgba(37,99,235,.10); border-color: rgba(37,99,235,.22); color: rgba(29,78,216,.98)}
+    .spot-desc{font-size:12px;color: rgba(15,23,42,.70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .spot-body{padding: 10px 12px 12px}
+    .spot-grid{display:grid;grid-template-columns: repeat(4, minmax(0, 1fr));gap:14px}
+    .spot-card{border: 1px solid rgba(15,23,42,.10);background: rgba(255,255,255,.96);border-radius: 16px;padding: 14px;display:flex;align-items:flex-start;gap:12px;min-height: 94px;cursor:pointer;user-select:none;transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease}
+    .spot-card:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.20); box-shadow: 0 14px 30px rgba(15,23,42,.08)}
+    .spot-icon{width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(124,58,237,.10));color: rgba(29,78,216,.98);overflow:hidden;flex:0 0 auto}
+    .spot-icon img{width:100%;height:100%;object-fit:cover;display:block}
+    .spot-icon svg{width:22px;height:22px}
+    .spot-text{min-width:0;display:flex;flex-direction:column;gap:4px}
+    .spot-name{font-weight:980;font-size:13px;color: rgba(15,23,42,.92);line-height:1.2}
+    .spot-sub{font-size:12px;color: rgba(100,116,139,.92);white-space:normal;overflow:visible;line-height:1.35}
+    .spot-hint{margin-top:10px;font-size:12px;color: rgba(100,116,139,.92)}
+    .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling: touch;gap:8px;padding:10px 12px;border-top:1px solid rgba(15,23,42,.10)}
+    .tab{padding:8px 10px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background: rgba(248,250,252,.95);color: rgba(15,23,42,.84);font-size:12px;white-space:nowrap;cursor:pointer;transition: background .12s ease, border-color .12s ease, transform .12s ease}
+    .tab:hover{transform: translateY(-1px); border-color: rgba(37,99,235,.22)}
+    .tab.active{background: rgba(37,99,235,.10); border-color: rgba(37,99,235,.22); color: rgba(15,23,42,.92)}
+    .cat-quick{display:flex;gap:10px;padding: 10px 12px 12px;border-top: 1px solid rgba(15,23,42,.10);overflow-x:auto;-webkit-overflow-scrolling: touch}
+    .cat-btn{border: 1px solid rgba(15,23,42,.10);background: rgba(255,255,255,.92);border-radius: 16px;padding: 9px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;user-select:none;min-width: 92px;transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease}
+    .cat-btn:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.20); box-shadow: 0 14px 30px rgba(15,23,42,.08)}
+    .cat-btn.active{border-color: rgba(37,99,235,.22); box-shadow: 0 14px 30px rgba(37,99,235,.10)}
+    .cat-ico{width: 34px; height: 34px;border-radius: 12px;display:flex;align-items:center;justify-content:center;background: linear-gradient(135deg, rgba(37,99,235,.14), rgba(124,58,237,.10));color: rgba(29,78,216,.98)}
+    .cat-name{font-size:12px; color: rgba(15,23,42,.80); text-align:center; line-height:1.2}
+    .grid{display:grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap:12px;padding:14px 16px 16px;border-top:1px solid rgba(15,23,42,.10)}
+    .tool{border:1px solid rgba(15,23,42,.10);background: rgba(255,255,255,.96);border-radius: var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;min-height: 154px;transition: transform .12s ease, border-color .12s ease}
+    .tool:hover{transform: translateY(-2px); border-color: rgba(37,99,235,.20)}
+    .tool-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .tool-title{font-weight:980;font-size:13.5px;margin:0}
+    .tool-desc{margin:0;color:rgba(100,116,139,.92);font-size:12.5px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background: rgba(248,250,252,.95);color: rgba(15,23,42,.72)}
+    .tool-actions{display:flex;align-items:center;gap:8px;margin-top:auto}
+    .mini{padding:8px 10px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background: rgba(248,250,252,.95);color: rgba(15,23,42,.86);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+    .mini.primary{background: rgba(37,99,235,.10); border-color: rgba(37,99,235,.22)}
+    .mini:hover{border-color: rgba(37,99,235,.20)}
+    .star{width:34px;height:34px;border-radius:999px;border:1px solid rgba(15,23,42,.10);background: rgba(248,250,252,.95);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .star[aria-pressed="true"]{border-color: rgba(37,99,235,.28); background: rgba(37,99,235,.10)}
+    .muted{color:rgba(100,116,139,.92)}
+    .rightcol{display:flex;flex-direction:column;gap:12px}
+    .badge{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid rgba(37,99,235,.20);background: rgba(37,99,235,.10);color: rgba(29,78,216,.98)}
+    .foot{margin:18px 0 30px;padding:14px 16px;border-top:1px solid rgba(15,23,42,.10);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .foot a{color:rgba(15,23,42,.78)}
+    .foot a:hover{color:rgba(15,23,42,.92)}
+    .divider{width:1px;height:12px;background: rgba(15,23,42,.10)}
+    .toast{position: fixed;left: 50%;transform: translateX(-50%);bottom: 18px;background: rgba(15,23,42,.92);border: 1px solid rgba(15,23,42,.18);border-radius: 999px;padding: 10px 14px;font-size: 12.5px;color: rgba(255,255,255,.96);box-shadow: var(--shadow);opacity: 0;pointer-events: none;transition: opacity .18s ease, transform .18s ease;z-index: 60;max-width: calc(100vw - 24px);text-align:center}
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-6px)}
+    .left-ad{position: fixed;left: 14px;top: 116px;z-index: 30;width: 214px;border: 1px solid rgba(15,23,42,.10);border-radius: 18px;background: rgba(255,255,255,.94);box-shadow: 0 18px 60px rgba(15,23,42,.10);overflow:hidden}
+    .left-ad-head{padding: 10px 10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .left-ad-title{font-weight:980;font-size:13px;color: rgba(15,23,42,.92)}
+    .left-ad-body{padding: 10px}
+    .left-ad-body p{margin:0;color: rgba(100,116,139,.92);font-size:12px;line-height:1.55}
+    .left-ad-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .left-ad .mini{padding:7px 10px}
+    @media (max-width: 1220px){.left-ad{display:none}}
+    .float-cta{position: fixed;right: 18px;bottom: 18px;z-index: 55;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+    .fab{border-radius: 999px;padding: 12px 14px;background: linear-gradient(135deg, rgba(37,99,235,1), rgba(124,58,237,.95));color: white;border: 1px solid rgba(37,99,235,.50);box-shadow: 0 18px 40px rgba(37,99,235,.14);cursor:pointer;font-size: 13px;display:inline-flex;align-items:center;gap:8px;user-select:none}
+    .fab.secondary{background: rgba(255,255,255,.92);color: rgba(15,23,42,.86);border-color: rgba(15,23,42,.12);box-shadow: var(--shadow)}
+    .inline-ad{grid-column: 1 / -1; border-radius: var(--radius); overflow:hidden}
+    .sections{display:grid;gap:12px;margin-top:14px}
+    .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .section-title{margin:0;font-size:14px;font-weight:980}
+    .section-sub{margin:4px 0 0;color:rgba(100,116,139,.92);font-size:12.5px}
+    @media (max-width: 980px){.shell{grid-template-columns: 1fr}.rightcol{order:-1}.brand{min-width:0}.nav{justify-content:flex-start}}
+    @media (max-width: 860px){.grid{grid-template-columns: repeat(2, minmax(0, 1fr))}.spot-grid{grid-template-columns: repeat(2, minmax(0, 1fr))}}
+    @media (max-width: 720px){.spot-grid{grid-template-columns: repeat(1, minmax(0, 1fr))}}
+    @media (max-width: 520px){.bar-inner{flex-wrap:wrap}.brand{width:100%}.nav{width:100%;justify-content:flex-start}.actions{width:100%;justify-content:flex-end}.grid{grid-template-columns: 1fr}.float-cta{right: 12px; bottom: 12px}.hero-title{font-size:22px}}
+  </style>
+</head>
+<body>
+  <aside class="left-ad" aria-label="侧边推荐">
+    <div class="left-ad-head">
+      <div class="left-ad-title">1bgp.com 部署推荐</div>
+      <span class="badge">合作</span>
+    </div>
+    <div class="left-ad-body">
+      <p>适合部署工具站、API、自动化任务与 AI 服务：云/物理机可选，资源可弹性扩。</p>
+      <div class="left-ad-actions">
+        <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_left_primary">方案速览</a>
+        <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_left_secondary">进入官网</a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-title">AI 编程入门工具台</div>
+          <div class="brand-sub">提示词 · 代码助手 · 插件 · API</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="页面导航">
+        <a href="#ac1-tools" data-event="ac1_nav_tools">工具库</a>
+        <a href="#ac1-roadmap" data-event="ac1_nav_roadmap">学习路线</a>
+        <a href="#ac1-workflow" data-event="ac1_nav_workflow">工作流</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn ghost" id="ac1_showFavs" data-event="ac1_nav_favs" type="button">只看收藏</button>
+        <button class="btn primary" id="ac1_submitTool" data-event="ac1_nav_host" type="button">部署选型</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="搜索区域">
+      <div class="hero-inner">
+        <h1 class="hero-title">AI 编程入门工具台</h1>
+        <div class="hero-sub">从“会写提示词”开始，把编程效率和项目落地速度拉起来</div>
+
+        <div class="search" role="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" opacity=".95"/>
+            <path d="M16.2 16.2 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".95"/>
+          </svg>
+          <input id="ac1_q" type="text" autocomplete="off" placeholder="搜索：Copilot / Cursor / API / 文档 / 部署…" />
+        </div>
+
+        <div class="hero-meta">
+          <span>当前分类：<b id="ac1_activeCat">全部</b></span>
+          <span>匹配结果：<b id="ac1_count">0</b></span>
+        </div>
+
+        <div class="hero-links" aria-label="快捷入口">
+          <a href="#ac1-roadmap" data-event="ac1_hero_roadmap">学习路线</a>
+          <a href="#ac1-workflow" data-event="ac1_hero_workflow">工作流</a>
+          <a href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_hero_1bgp">1bgp 部署</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="spot" aria-label="推荐与最近">
+      <div class="spot-head">
+        <div class="spot-left">
+          <div class="spot-tabs" role="tablist" aria-label="推荐切换">
+            <button class="seg active" type="button" data-rec="recommend" data-event="ac1_rec_tab_recommend" aria-selected="true">新手常用</button>
+            <button class="seg" type="button" data-rec="recent" data-event="ac1_rec_tab_recent" aria-selected="false">最近打开</button>
+          </div>
+          <div class="spot-desc" id="ac1_recommendDesc">把“最常用的 10 个入口”先置顶：先会用，再做深度配置。</div>
+        </div>
+        <div></div>
+      </div>
+      <div class="spot-body">
+        <div class="spot-grid" id="ac1_recommendGrid" aria-label="推荐工具列表"></div>
+        <div class="spot-hint" id="ac1_recommendHint" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="shell anchor" id="ac1-tools">
+      <section class="card" aria-label="工具列表">
+        <div class="tabs" id="ac1_tabs" role="tablist" aria-label="分类筛选"></div>
+        <div class="cat-quick" id="ac1_catQuick" aria-label="分类快捷"></div>
+        <div class="grid" id="ac1_grid" aria-live="polite"></div>
+
+        <div class="foot">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="muted">© <span id="ac1_year"></span> AI 编程入门工具台</span>
+            <span class="divider" aria-hidden="true"></span>
+            <a href="#" id="ac1_openDisclaimer" data-event="ac1_open_disclaimer">使用说明</a>
+            <span class="divider" aria-hidden="true"></span>
+            <a href="#" id="ac1_openPrivacy" data-event="ac1_open_privacy">隐私说明</a>
+          </div>
+          <div class="muted">外链来自第三方站点，访问与使用请自行判断风险。</div>
+        </div>
+      </section>
+
+      <aside class="rightcol" aria-label="侧栏">
+        <section class="card pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div>
+              <div style="font-weight:980">1bgp.com 部署推荐</div>
+              <div class="muted" style="font-size:12px;margin-top:4px">云服务器 · 物理服务器 · 容器/算力部署</div>
+            </div>
+            <span class="badge">推荐</span>
+          </div>
+          <div class="muted" style="font-size:12.5px;margin-top:10px;line-height:1.7">
+            适合放：个人工具站、API 服务、定时任务与 Demo 项目，从测试到上线按需扩容。
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_cta_1bgp_primary">去官网选型</a>
+            <a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_cta_1bgp_secondary">查看方案</a>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="sections">
+      <section class="card pad anchor" id="ac1-roadmap" aria-label="学习路线">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">学习路线（入门版）</h2>
+            <p class="section-sub">先把工具装好，再学“怎么问”和“怎么验”，最后做一个小项目闭环。</p>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12.5px;margin-top:10px;line-height:1.75">
+          建议顺序：① 选一个代码助手（Copilot/Cursor）→ ② 绑定一个模型（OpenAI/Anthropic/DeepSeek）→ ③ 学会写“可执行”的提示词（带输入/输出/约束）→ ④ 给代码加测试 → ⑤ 上线一个小服务。
+        </div>
+      </section>
+
+      <section class="card pad anchor" id="ac1-workflow" aria-label="工作流">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">工作流（复制即用）</h2>
+            <p class="section-sub">把需求拆成步骤：生成 → 校验 → 运行 → 复盘，减少返工。</p>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12.5px;margin-top:10px;line-height:1.75">
+          常用模板：目标一句话 + 约束清单 + 例子（输入/输出） + 失败兜底（如果不确定就先提问） + 最小可运行代码。
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="float-cta">
+    <a class="fab" id="ac1_fabMain" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_fab_1bgp">打开 1bgp 官网</a>
+    <button class="fab secondary" id="ac1_fabTop" data-event="ac1_fab_top" type="button">回到顶部</button>
+  </div>
+
+  <div class="toast" id="ac1_toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const tools = [
+      { name: "GitHub Copilot", desc: "代码补全与对话式编程助手，适合边写边改。", url: "https://github.com/features/copilot", cat: "代码助手", tags: ["补全","IDE","对话"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgithub.com&v=4" },
+      { name: "Cursor", desc: "AI 编程编辑器，适合读代码、重构与多文件改写。", url: "https://cursor.com", cat: "IDE/编辑器", tags: ["编辑器","改写","理解"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fcursor.com&v=4" },
+      { name: "Windsurf", desc: "面向工程化的 AI 编辑器，强调项目级改动与协作。", url: "https://codeium.com/windsurf", cat: "IDE/编辑器", tags: ["编辑器","工程","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fcodeium.com&v=4" },
+      { name: "VS Code", desc: "主流编辑器，插件生态完善，适合搭配多种 AI 插件。", url: "https://code.visualstudio.com", cat: "IDE/编辑器", tags: ["插件","生态","开发"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fcode.visualstudio.com&v=4" },
+      { name: "JetBrains AI", desc: "JetBrains 全家桶 AI 助手，适合大型工程与重构。", url: "https://www.jetbrains.com/ai/", cat: "IDE/编辑器", tags: ["重构","工程","全家桶"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.jetbrains.com%2Fai%2F&v=4" },
+      { name: "Codeium", desc: "代码补全与聊天能力，支持多语言与多 IDE。", url: "https://codeium.com", cat: "代码助手", tags: ["补全","多语言","IDE"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fcodeium.com&v=4" },
+      { name: "Tabnine", desc: "企业与团队常用的代码补全方案，注重私有化与合规。", url: "https://www.tabnine.com", cat: "代码助手", tags: ["企业","合规","补全"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.tabnine.com&v=4" },
+      { name: "Continue", desc: "开源 IDE AI 插件，可连接多种模型与私有部署。", url: "https://www.continue.dev", cat: "IDE/插件", tags: ["开源","插件","自定义"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.continue.dev&v=4" },
+      { name: "Aider", desc: "命令行结对编程工具，擅长多文件修改与 Git 工作流。", url: "https://aider.chat", cat: "开发/效率", tags: ["CLI","多文件","Git"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Faider.chat&v=4" },
+      { name: "OpenAI Platform", desc: "OpenAI API 平台，适合接入对话、工具调用与多模态。", url: "https://platform.openai.com", cat: "API/平台", tags: ["API","多模态","工具调用"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fplatform.openai.com&v=4" },
+      { name: "Anthropic Console", desc: "Claude API 管理入口，适合对话与长文本任务。", url: "https://console.anthropic.com", cat: "API/平台", tags: ["Claude","API","长文"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fconsole.anthropic.com&v=4" },
+      { name: "DeepSeek", desc: "推理与编码表现强的对话入口与模型生态。", url: "https://chat.deepseek.com", cat: "模型/对话", tags: ["推理","编码","中文"], icon: "https://www.aig123.com/wp-content/uploads/2024/05/deepseek.png" },
+      { name: "Gemini", desc: "Google 的多模态模型入口，适合图文理解与工具调用。", url: "https://gemini.google.com", cat: "模型/对话", tags: ["多模态","Google","推理"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgemini.google.com&v=4" },
+      { name: "Hugging Face", desc: "模型与数据集社区，适合找开源模型、Demo 与推理部署。", url: "https://huggingface.co", cat: "模型/资源", tags: ["模型","开源","数据集"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fhuggingface.co&v=4" },
+      { name: "LangChain", desc: "LLM 应用开发框架，适合工具调用、RAG 与 Agent。", url: "https://python.langchain.com", cat: "框架/SDK", tags: ["RAG","Agent","工具调用"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fpython.langchain.com&v=4" },
+      { name: "LlamaIndex", desc: "面向 RAG 的数据框架，适合把知识库接入模型。", url: "https://www.llamaindex.ai", cat: "框架/SDK", tags: ["RAG","数据","索引"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.llamaindex.ai&v=4" },
+      { name: "FastAPI", desc: "Python API 框架，适合快速做接口与服务化部署。", url: "https://fastapi.tiangolo.com", cat: "框架/SDK", tags: ["Python","API","后端"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Ffastapi.tiangolo.com&v=4" },
+      { name: "Next.js", desc: "React 全栈框架，适合做产品页、后台与 SaaS。", url: "https://nextjs.org", cat: "框架/SDK", tags: ["React","全栈","Web"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fnextjs.org&v=4" },
+      { name: "MDN Web Docs", desc: "Web 开发权威文档，适合查 API 与语法细节。", url: "https://developer.mozilla.org", cat: "文档/教程", tags: ["Web","文档","API"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fdeveloper.mozilla.org&v=4" },
+      { name: "Stack Overflow", desc: "开发者问答社区，适合排错与查边界案例。", url: "https://stackoverflow.com", cat: "文档/教程", tags: ["排错","问答","社区"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fstackoverflow.com&v=4" },
+      { name: "GitHub", desc: "代码托管与协作平台，配合 Actions 做 CI/CD。", url: "https://github.com", cat: "开发/效率", tags: ["协作","CI","版本"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgithub.com&v=4" },
+      { name: "GitHub Actions", desc: "CI/CD 自动化，适合测试、构建与发布流水线。", url: "https://github.com/features/actions", cat: "开发/效率", tags: ["CI","部署","自动化"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fgithub.com%2Ffeatures%2Factions&v=4" },
+      { name: "Postman", desc: "API 调试与协作工具，适合接口开发与测试。", url: "https://www.postman.com", cat: "调试/测试", tags: ["API","调试","协作"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.postman.com&v=4" },
+      { name: "Insomnia", desc: "轻量 API 调试工具，适合快速请求与环境管理。", url: "https://insomnia.rest", cat: "调试/测试", tags: ["API","请求","环境"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Finsomnia.rest&v=4" },
+      { name: "Vercel", desc: "前端与全栈部署平台，适合 Next.js 与静态站。", url: "https://vercel.com", cat: "部署/运维", tags: ["部署","前端","全栈"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fvercel.com&v=4" },
+      { name: "Railway", desc: "应用部署平台，适合快速上线服务与数据库。", url: "https://railway.app", cat: "部署/运维", tags: ["部署","数据库","服务"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Frailway.app&v=4" },
+      { name: "Docker", desc: "容器化工具，适合打包环境与一致性部署。", url: "https://www.docker.com", cat: "部署/运维", tags: ["容器","环境","部署"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fwww.docker.com&v=4" }
+    ];
+
+    tools.unshift(
+      { name: "ChatGPT", desc: "通用对话与写作助手，也可用来写代码与解释报错。", url: "https://chat.openai.com", cat: "模型/对话", tags: ["写代码","解释","通用"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fchat.openai.com&v=4" },
+      { name: "Kimi", desc: "长文阅读与总结能力强，适合读文档、整理需求与写方案。", url: "https://kimi.moonshot.cn", cat: "模型/对话", tags: ["长文","总结","中文"], icon: "https://www.iliudar.com/api/icon?url=https%3A%2F%2Fkimi.moonshot.cn&v=4" }
+    );
+
+    const state = { activeCat: "全部", q: "", favOnly: false, favs: new Set() };
+    const els = {
+      q: document.getElementById("ac1_q"),
+      recommendGrid: document.getElementById("ac1_recommendGrid"),
+      recommendDesc: document.getElementById("ac1_recommendDesc"),
+      recommendHint: document.getElementById("ac1_recommendHint"),
+      tabs: document.getElementById("ac1_tabs"),
+      catQuick: document.getElementById("ac1_catQuick"),
+      grid: document.getElementById("ac1_grid"),
+      activeCat: document.getElementById("ac1_activeCat"),
+      count: document.getElementById("ac1_count"),
+      showFavs: document.getElementById("ac1_showFavs"),
+      year: document.getElementById("ac1_year"),
+      toast: document.getElementById("ac1_toast"),
+      submitTool: document.getElementById("ac1_submitTool"),
+      fabTop: document.getElementById("ac1_fabTop"),
+      openDisclaimer: document.getElementById("ac1_openDisclaimer"),
+      openPrivacy: document.getElementById("ac1_openPrivacy")
+    };
+    const LS_KEY = "aiCoding1:favs";
+    const REC_KEY = "aiCoding1:recent";
+
+    function getCategories(items){const set=new Set(items.map(x=>x.cat));return ["全部",...Array.from(set).sort((a,b)=>a.localeCompare(b,"zh-Hans-CN"))]}
+    function normalize(s){return (s||"").toLowerCase().trim()}
+    function matchesQuery(item,q){if(!q) return true;const hay=[item.name,item.desc,item.cat,...(item.tags||[])].join(" ").toLowerCase();return hay.includes(q)}
+    function shouldShow(item){if(state.activeCat!=="全部"&&item.cat!==state.activeCat) return false;if(state.favOnly&&!state.favs.has(item.name)) return false;if(!matchesQuery(item,state.q)) return false;return true}
+    function escapeHtml(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+    function toast(msg){els.toast.textContent=msg;els.toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>els.toast.classList.remove("show"),1600)}
+    function track(el){const ev=el?.dataset?.event;if(!ev) return;window.__events=window.__events||[];window.__events.push({event:ev,ts:Date.now()})}
+    function saveFavs(){localStorage.setItem(LS_KEY,JSON.stringify(Array.from(state.favs)))}
+    function loadFavs(){try{const raw=localStorage.getItem(LS_KEY);if(!raw) return;const arr=JSON.parse(raw);if(Array.isArray(arr)) state.favs=new Set(arr)}catch(_){}} 
+    function loadRecents(){try{const raw=localStorage.getItem(REC_KEY);if(!raw) return [];const arr=JSON.parse(raw);return Array.isArray(arr)?arr.filter(Boolean):[]}catch(_){return []}}
+    function saveRecents(list){try{localStorage.setItem(REC_KEY,JSON.stringify(list.slice(0,12)))}catch(_){}} 
+    function pushRecent(name){if(!name) return;const list=loadRecents();const next=[name,...list.filter(x=>x!==name)].slice(0,12);saveRecents(next)}
+    function updateCounts(n){if(typeof n==="number") els.count.textContent=String(n)}
+
+    function iconSvg(cat){
+      const common={
+        "代码助手":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18 22 12 16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 6 2 12l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        "IDE/编辑器":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z" stroke="currentColor" stroke-width="2"/><path d="M8 16V8h8v8H8Z" stroke="currentColor" stroke-width="2" opacity=".85"/></svg>`,
+        "IDE/插件":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12" stroke="currentColor" stroke-width="2" opacity=".85"/></svg>`,
+        "API/平台":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 7v10" stroke="currentColor" stroke-width="2" opacity=".75"/></svg>`,
+        "框架/SDK":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 12 21 8" stroke="currentColor" stroke-width="2" opacity=".8"/></svg>`,
+        "部署/运维":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".85"/></svg>`,
+        "调试/测试":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10M9 4v3l-4 7a6 6 0 0 0 5 9h4a6 6 0 0 0 5-9l-4-7V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        "文档/教程":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 0-2 2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/><path d="M7 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+        "模型/对话":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H11l-4 3v-3H7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+        "模型/资源":`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 16v-5m4 5V7m4 9v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+      };
+      return common[cat]||`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+    function toolIconSvg(){return iconSvg("代码助手")}
+    function toolIconHtml(tool){if(tool?.icon){return `<img src="${escapeHtml(tool.icon)}" alt="${escapeHtml(tool.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-icon-name="${escapeHtml(tool.name)}" />`;}return toolIconSvg()}
+    function attachIconFallback(root){if(!root) return;root.querySelectorAll('img[data-icon-name]').forEach(img=>{img.addEventListener("error",()=>{const wrap=img.parentElement;if(!wrap) return;wrap.innerHTML=toolIconSvg()},{once:true})})}
+
+    function renderTabs(){
+      const categories=getCategories(tools);
+      els.tabs.innerHTML=categories.map(cat=>{
+        const active=cat===state.activeCat?"active":"";
+        return `<button class="tab ${active}" type="button" role="tab" aria-selected="${active?"true":"false"}" data-cat="${escapeHtml(cat)}" data-event="ac1_tab_${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      }).join("");
+    }
+    function renderCatQuick(){
+      const categories=getCategories(tools).filter(x=>x!=="全部").slice(0,16);
+      els.catQuick.innerHTML=categories.map(cat=>{
+        const active=cat===state.activeCat?"active":"";
+        return `<button class="cat-btn ${active}" type="button" data-cat="${escapeHtml(cat)}" data-event="ac1_cat_${escapeHtml(cat)}"><span class="cat-ico">${iconSvg(cat)}</span><span class="cat-name">${escapeHtml(cat)}</span></button>`;
+      }).join("");
+    }
+    function renderInlineAd(){
+      return `<div class="card inline-ad" role="region" aria-label="信息流推荐"><div style="padding:12px 12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="muted" style="font-size:12px">信息流推荐</span><span class="badge">1bgp</span></div><div style="padding:12px"><div style="font-weight:980">1bgp.com 云服务器 / 物理服务器</div><div class="muted" style="margin-top:6px;font-size:12.5px;line-height:1.6">适合部署个人工具站、API 服务与自动化任务；支持按需扩容。</div><div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><a class="mini primary" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_ad_feed_click">了解方案</a><a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_ad_feed_go">进入官网</a></div></div></div>`;
+    }
+    function renderGrid(){
+      const list=tools.filter(shouldShow);
+      els.activeCat.textContent=state.activeCat;
+      updateCounts(list.length);
+      if(list.length===0){
+        els.grid.innerHTML=`<div class="tool" style="grid-column:1 / -1"><div class="tool-title">没有匹配结果</div><p class="tool-desc">试试切换分类、精简关键词，或关闭“只看收藏”。</p><div class="tool-actions"><button class="mini primary" type="button" id="ac1_resetFilters" data-event="ac1_reset_filters">重置筛选</button><a class="mini" href="https://www.1bgp.com/" target="_blank" rel="noopener noreferrer" data-event="ac1_cta_from_empty">看看部署方案</a></div></div>`;
+        document.getElementById("ac1_resetFilters").addEventListener("click",(e)=>{track(e.currentTarget);state.activeCat="全部";state.q="";state.favOnly=false;els.q.value="";els.showFavs.textContent="只看收藏";renderTabs();renderCatQuick();renderGrid();toast("已重置")});
+        return;
+      }
+      const nodes=[];const insertAt=Math.min(7,list.length);
+      list.forEach((item,idx)=>{
+        if(idx===insertAt) nodes.push(renderInlineAd());
+        const fav=state.favs.has(item.name);
+        nodes.push(`<article class="tool"><div class="tool-head"><div><h3 class="tool-title">${escapeHtml(item.name)}</h3><p class="tool-desc">${escapeHtml(item.desc)}</p></div><button class="star" type="button" aria-label="收藏" aria-pressed="${fav?"true":"false"}" data-fav="${escapeHtml(item.name)}" data-event="ac1_fav_toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 17.3 6.2 20.6l1.1-6.6L2.6 9.7l6.6-1 2.8-6 2.8 6 6.6 1-4.7 4.3 1.1 6.6L12 17.3Z" stroke="currentColor" stroke-width="2" opacity="${fav?"1":".7"}" fill="${fav?"rgba(37,99,235,.18)":"transparent"}"/></svg></button></div><div class="tags"><span class="tag">${escapeHtml(item.cat)}</span>${(item.tags||[]).slice(0,3).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("")}</div><div class="tool-actions"><a class="mini primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-event="ac1_tool_open" data-tool="${escapeHtml(item.name)}">打开</a><button class="mini" type="button" data-event="ac1_tool_copy" data-copy="${escapeHtml(item.name)}｜${escapeHtml(item.url)}">复制链接</button></div></article>`);
+      });
+      els.grid.innerHTML=nodes.join("");
+      els.grid.querySelectorAll("[data-fav]").forEach(btn=>{btn.addEventListener("click",(e)=>{track(e.currentTarget);const name=e.currentTarget.getAttribute("data-fav");if(!name) return;if(state.favs.has(name)) state.favs.delete(name); else state.favs.add(name);saveFavs();renderGrid();toast(state.favs.has(name)?"已收藏":"已取消")})});
+      els.grid.querySelectorAll("[data-copy]").forEach(btn=>{btn.addEventListener("click",async (e)=>{track(e.currentTarget);const text=e.currentTarget.getAttribute("data-copy")||"";try{await navigator.clipboard.writeText(text);toast("已复制")}catch(_){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("已复制")}})});
+      els.grid.querySelectorAll('a[data-event="ac1_tool_open"]').forEach(a=>{a.addEventListener("click",(e)=>{track(e.currentTarget);const name=e.currentTarget.getAttribute("data-tool")||"";pushRecent(name)})});
+    }
+    function renderRecommend(mode){
+      const prefer=["GitHub Copilot","Cursor","VS Code","OpenAI Platform","Anthropic Console","LangChain","FastAPI","Docker","Postman","Hugging Face","Kimi","ChatGPT"];
+      let list=[];
+      if(mode==="recent"){
+        const recentNames=loadRecents();
+        list=recentNames.map(n=>tools.find(t=>t.name===n)).filter(Boolean);
+        els.recommendDesc.textContent="最近打开过的入口（只保存在当前浏览器）。";
+        els.recommendHint.textContent=list.length?"":"暂无记录。点击任意工具后会自动出现。";
+      }else{
+        const picked=[];
+        for(const n of prefer){const t=tools.find(x=>x.name===n);if(t) picked.push(t);}
+        for(const t of tools){if(!picked.some(x=>x.name===t.name)) picked.push(t);}
+        list=picked;
+        els.recommendDesc.textContent="新手常用入口 + 全量工具（图标加载失败会自动兜底）。";
+        els.recommendHint.textContent="";
+      }
+      els.recommendGrid.innerHTML=list.map(t=>`<a class="spot-card" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer" data-event="ac1_rec_open_${escapeHtml(t.name)}" data-tool="${escapeHtml(t.name)}"><span class="spot-icon">${toolIconHtml(t)}</span><span class="spot-text"><span class="spot-name">${escapeHtml(t.name)}</span><span class="spot-sub">${escapeHtml(t.desc||"")}</span></span></a>`).join("");
+      attachIconFallback(els.recommendGrid);
+      els.recommendGrid.querySelectorAll("a").forEach(a=>{a.addEventListener("click",(e)=>{track(e.currentTarget);const name=e.currentTarget.getAttribute("data-tool")||"";pushRecent(name)})});
+    }
+    function setActiveCat(cat){state.activeCat=cat;renderTabs();renderCatQuick();renderGrid()}
+    function init(){
+      loadFavs();
+      els.year.textContent=String(new Date().getFullYear());
+      renderRecommend("recommend");
+      renderTabs();
+      renderCatQuick();
+      renderGrid();
+      updateCounts(tools.length);
+      const recTabs=document.querySelectorAll("[data-rec]");
+      recTabs.forEach(btn=>{btn.addEventListener("click",(e)=>{track(e.currentTarget);const mode=e.currentTarget.getAttribute("data-rec")||"recommend";recTabs.forEach(x=>{const active=x===e.currentTarget;x.classList.toggle("active",active);x.setAttribute("aria-selected",active?"true":"false")});renderRecommend(mode)})});
+      els.q.addEventListener("input",()=>{state.q=normalize(els.q.value);renderGrid()});
+      els.tabs.addEventListener("click",(e)=>{const btn=e.target.closest("[data-cat]");if(!btn) return;track(btn);const cat=btn.getAttribute("data-cat");if(!cat) return;setActiveCat(cat)});
+      els.catQuick.addEventListener("click",(e)=>{const btn=e.target.closest("[data-cat]");if(!btn) return;track(btn);const cat=btn.getAttribute("data-cat");if(!cat) return;setActiveCat(cat)});
+      els.showFavs.addEventListener("click",(e)=>{track(e.currentTarget);state.favOnly=!state.favOnly;els.showFavs.textContent=state.favOnly?"显示全部":"只看收藏";renderGrid();toast(state.favOnly?"仅显示收藏":"显示全部")});
+      els.fabTop.addEventListener("click",(e)=>{track(e.currentTarget);window.scrollTo({top:0,behavior:"smooth"})});
+      els.submitTool.addEventListener("click",(e)=>{track(e.currentTarget);window.open("https://www.1bgp.com/","_blank","noopener,noreferrer")});
+      els.openDisclaimer.addEventListener("click",(e)=>{e.preventDefault();track(e.currentTarget);toast("使用说明：本站为入口聚合与学习备忘，内容仅供参考。")});
+      els.openPrivacy.addEventListener("click",(e)=>{e.preventDefault();track(e.currentTarget);toast("隐私说明：收藏/最近使用仅保存在你的浏览器本地，不会上传。")});
+    }
+    init();
+  </script>
+</body>
+</html>
